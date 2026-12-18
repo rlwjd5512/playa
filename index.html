@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="승최의 기묘한 플레이리스트. 그냥 처 들어라. 광고도 알고리즘도 없다.">
+  <title>승최 Play</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./library.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="승최 Play 홈"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#c6b7e9"/><circle cx="20" cy="20" r="13" fill="#292b26"/><path d="m17 13 10 7-10 7Z" fill="#e4edc8"/></svg></span><span>승최 Play<small>NO ADS. NO ALGORITHM.</small></span></a>
+    <p class="nav-caption">PICK YOUR TRACK</p>
+    <nav aria-label="주 메뉴">
+      <button class="nav-item active" data-view="all"><span data-icon="disc"></span>전체 트랙<span class="nav-dot"></span></button>
+      <button class="nav-item" data-view="recent"><span data-icon="clock"></span>새로 들어온 놈들</button>
+      <button class="nav-item" data-view="playlists"><span data-icon="layers"></span>플레이리스트</button>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <p class="nav-caption">TRACK LISTS</p>
+    <div id="sidebar-playlists" class="sidebar-playlists"><p class="sidebar-hint">목록 확인 중.</p></div>
+    <div class="sidebar-bottom"><div class="room-note"><span class="live-dot"></span>NO SPONSORS. NO BULLSHIT.<p>승최가 고른다.<br>넌 재생이나 눌러.</p><div class="tiny-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  </aside>
+  <div class="page">
+    <header class="topbar"><span class="breadcrumb">승최 PLAY <span>/</span> <b id="breadcrumb-current">전체 트랙</b></span><label class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="찾는 곡 있냐? 제목부터 쳐." aria-label="곡, 아티스트, 앨범 검색"><kbd>/</kbd></label><span class="listener-badge"><span class="live-dot"></span> STAND BY</span></header>
+    <main id="main">
+      <section class="hero" id="hero" aria-label="사이트 소개">
+        <div class="hero-copy"><p class="eyebrow"><span></span> NO ADS. NO ALGORITHM. JUST TRACKS.</p><h1 id="room-title">승최의 기묘한 플레이리스트</h1><p id="room-description">그냥 처 들어라</p><div class="hero-actions"><button class="button dark" id="hero-play"><span data-icon="play"></span>재생이나 눌러</button><button class="button quiet" id="hero-shuffle"><span data-icon="shuffle"></span>아무거나 틀어</button></div><span class="hero-footnote">YOUR FEED DOESN'T GET A VOTE.</span></div>
+        <div class="hero-art" aria-hidden="true"><span class="art-index">승최 Play / VOL. 001</span><span class="art-orbit"></span><div class="record-sleeve"><span class="sleeve-title">PRESS<br>PLAY.<br>LOUD.</span><span class="sleeve-small">TURN THE ALGORITHM OFF.</span><span class="sleeve-asterisk">✳</span></div><div class="vinyl"><div class="vinyl-label"><span>승최 Play</span><i></i><small>33⅓ RPM</small></div></div><span class="art-sticker">no ads.<br>no bullshit. ↗</span><span class="art-footer">LESS TALK. MORE MUSIC.</span></div>
+      </section>
+      <section id="collection-section" class="collection-section" hidden><div class="section-heading"><div><p class="eyebrow">PICK A LIST. HIT PLAY.</p><h2>플레이리스트<span id="playlist-count" class="count-pill">0</span></h2></div></div><div id="playlist-grid" class="playlist-grid"></div></section>
+      <section class="tracks-section" aria-label="음악 목록">
+        <div class="section-heading"><div><p class="eyebrow" id="section-eyebrow">THE TRACKS</p><h2><span id="section-title">전체 트랙</span><span id="track-count" class="count-pill">0</span></h2><p class="section-description" id="playlist-description" hidden></p></div><div class="list-actions"><label class="sort-label"><select id="sort" aria-label="음악 정렬"><option value="curated">승최가 정한 순서</option><option value="newest">최근 추가순</option><option value="title">제목순</option><option value="artist">아티스트순</option></select><span data-icon="chevron-down"></span></label><span class="list-view-icon" data-icon="list"></span></div></div>
+        <div class="track-table"><div class="table-head"><span>#</span><span>곡 / 아티스트</span><span class="album-column">앨범</span><span class="time-column" data-icon="clock"></span><span></span></div><div id="track-list" aria-live="polite"><div class="empty-state"><span class="empty-disc" data-icon="disc"></span><h3>목록 읽는 중. 잠깐 기다려.</h3></div></div></div>
+        <div class="collection-footer"><span id="library-summary">0 TRACKS · STAND BY</span><span>알고리즘 추천? 여긴 그런 거 없다. <span class="small-star">✳</span></span></div>
+      </section>
+      <footer class="page-footer"><span class="footer-wordmark">승최 Play</span><p>취향은 승최가 정한다. 불만은 받지 않는다.</p><span>NO CORPORATE PLAYLISTS ↗</span></footer>
+    </main>
+  </div>
+  <div class="player" aria-label="음악 플레이어">
+    <div class="now-playing"><button type="button" id="player-cover" class="cover player-cover theme-0" aria-label="전체 재생 화면 열기" aria-haspopup="dialog" disabled><span data-icon="music"></span></button><div class="now-meta"><strong id="now-title">멍 때리지 말고 곡 골라.</strong><span id="now-artist">재생 버튼은 장식이 아니다.</span></div></div>
+    <div class="player-center"><div class="transport"><button id="shuffle" class="icon-button" aria-label="셔플 켜기" aria-pressed="false"><span data-icon="shuffle"></span></button><button id="previous" class="icon-button" aria-label="이전 곡"><span data-icon="skip-back"></span></button><button id="play-toggle" class="play-toggle" aria-label="재생"><span data-icon="play"></span></button><button id="next" class="icon-button" aria-label="다음 곡"><span data-icon="skip-forward"></span></button><button id="repeat" class="icon-button" aria-label="반복 안 함" aria-pressed="false"><span data-icon="repeat"></span></button></div><div class="seek-row"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="재생 위치"><span id="duration">0:00</span></div></div>
+    <div class="player-right"><span class="listening-label"><i></i> SIGNAL READY</span><button id="mute" class="icon-button" aria-label="음소거"><span data-icon="volume"></span></button><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="음량"><button id="queue-toggle" class="icon-button" aria-label="재생 대기열" aria-expanded="false"><span data-icon="list-music"></span></button></div>
+  </div>
+  <aside class="queue-panel" id="queue-panel" hidden aria-label="재생 대기열"><div class="section-heading"><h2>다음 차례</h2><button class="icon-button" id="queue-close" aria-label="대기열 닫기"><span data-icon="x"></span></button></div><div id="queue-list"></div></aside>
+  <noscript><p class="noscript-note">자바스크립트가 꺼져 있다. 켜야 음악이 나온다.</p></noscript>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="artwork-dialog" class="listening-panel" aria-labelledby="listening-title">
+    <div class="listening-backdrop" id="listening-backdrop" aria-hidden="true"></div>
+    <header class="listening-header"><span>승최 Play <small>NOW PLAYING</small></span><button id="artwork-close" class="icon-button" aria-label="재생 화면 접기" autofocus><span data-icon="chevron-down"></span></button></header>
+    <div class="listening-content">
+      <div id="listening-cover" class="listening-cover cover theme-0" aria-hidden="true"></div>
+      <section class="listening-info"><p class="listening-eyebrow">지금 흐르는 곡</p><h2 id="listening-title"></h2><p id="listening-artist"></p><p id="listening-album"></p>
+        <div class="listening-progress"><input id="listening-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 화면 재생 위치"><div><span id="listening-elapsed">0:00</span><span id="listening-duration">0:00</span></div></div>
+        <div class="listening-controls"><button id="listening-shuffle" class="icon-button" aria-label="셔플 켜기" aria-pressed="false"></button><button id="listening-previous" class="icon-button" aria-label="이전 곡"></button><button id="listening-play" class="play-toggle" aria-label="재생"></button><button id="listening-next" class="icon-button" aria-label="다음 곡"></button><button id="listening-repeat" class="icon-button" aria-label="반복 안 함" aria-pressed="false"></button></div>
+        <div class="listening-volume"><button id="listening-mute" class="icon-button" aria-label="음소거"></button><input id="listening-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="재생 화면 음량"></div>
+        <p class="listening-footer">NO ADS. NO ALGORITHM. JUST TRACKS.</p>
+      </section>
+    </div>
+  </dialog>
+  <audio id="audio" preload="metadata"></audio>
+</body>
+</html>
